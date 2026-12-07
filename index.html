@@ -3044,6 +3044,41 @@ html,body,button,a,input,select,textarea,label,[data-game]{touch-action:manipula
 .dlcp-d{background:linear-gradient(180deg,#C9B8FF,#8A6AE8) !important;color:#fff !important;border-color:transparent !important}
 
 .np2-t .np-dlc,.np2-t .np-dlc b{font-size:11px !important;line-height:1.25 !important;letter-spacing:0 !important}.np2-t .np-dlc{display:inline-flex !important;width:auto !important}
+/* ===== DLC tab ===== */
+.gp2[data-tab=dlc] .p-dlc{display:block;animation:pop .2s ease-out}
+.dt-prog{display:flex;align-items:center;gap:10px;margin:2px 2px 12px}.dt-prog b{font-size:15px;font-weight:900;white-space:nowrap}.dt-prog small{font-size:12px;font-weight:800;color:var(--soft);white-space:nowrap}
+.dt-bar{flex:1;height:8px;border-radius:4px;background:var(--field);border:1px solid var(--edge);overflow:hidden}.dt-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#C9B8FF,#8A6AE8)}
+.dt-row{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;padding:11px 12px;border-radius:16px;border:1px solid var(--pane-line);background:var(--pane);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dt-row.no{border-style:dashed;opacity:.75}
+.dt-ic{flex:0 0 40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(180,156,255,.2)}
+.dt-t{flex:1;min-width:0;display:flex;flex-direction:column}.dt-t b{font-size:14.5px;font-weight:900;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dt-t small{font-size:11.5px;font-weight:700;color:var(--soft)}
+.dt-chip{flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:900}
+.dt-chip.done{color:#fff;background:linear-gradient(180deg,#5FD88A,#2FA05C)}.dt-chip.play{color:#fff;background:var(--pill-accent,linear-gradient(180deg,#6CC6F5,#2E9BE0))}.dt-chip.todo{color:var(--soft);background:var(--field);border:1px solid var(--edge)}
+.dt-chev{flex:0 0 auto;color:var(--soft);font-size:18px;opacity:.6}
+.dt-add{display:block;width:100%;margin-top:4px;padding:12px;border-radius:16px;border:1.5px dashed color-mix(in srgb,#8A6AE8 55%,transparent);background:none;color:#8A6AE8;font:inherit;font-size:14px;font-weight:900;cursor:pointer}
+@media (prefers-color-scheme:dark){ .dt-add{color:#C9B8FF} }
+.dt-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px 10px 14px}.dt-empty span{font-size:34px}.dt-empty b{font-size:15px;font-weight:900}.dt-empty small{font-size:12.5px;color:var(--soft);font-weight:600;max-width:260px}
+.dt-ov{align-items:flex-end}
+.dt-sheet{width:min(520px,100%);padding:16px 14px calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--win-bg);color:var(--ink);border:1px solid var(--edge);display:flex;flex-direction:column;gap:12px;animation:pop .22s ease-out}
+.dt-k{font-size:10.5px;font-weight:900;letter-spacing:.14em;color:var(--soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dt-name{margin:0 !important;font-size:16px !important;font-weight:800;padding:12px !important;border-radius:14px !important}.dt-name.dt-need{outline:2px solid #E5484D}
+.dt-seg{display:flex;gap:6px}.dt-seg button{flex:1;padding:10px 4px;border-radius:999px;border:1px solid var(--edge);background:var(--field);color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.dt-seg button.on{color:#fff;border-color:transparent;background:var(--pill-accent,linear-gradient(180deg,#6CC6F5,#2E9BE0))}.dt-seg button.on.done{background:linear-gradient(180deg,#5FD88A,#2FA05C)}.dt-seg button.on.todo{background:linear-gradient(180deg,#9AA8BE,#6A7A94)}
+.dt-three{display:flex;gap:10px}.dt-three label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.dt-three label > span{font-size:11px;font-weight:800;color:var(--soft)}
+.dt-three input{margin:0 !important;padding:10px !important;border-radius:12px !important;font-size:14px;font-weight:700;width:100%}
+.dt-own{padding:10px;border-radius:12px;border:1px solid var(--edge);background:var(--field);color:var(--soft);font:inherit;font-size:14px;font-weight:900;cursor:pointer}.dt-own.on{color:var(--ink)}
+.dt-btns{display:flex;gap:8px}.dt-btns .btn{flex:1;padding:12px !important;font-weight:900}.dt-btns .btn.primary{flex:2}
+.dt-rm{color:#E5484D !important}.dt-rm.sure{color:#fff !important;background:#E5484D !important;border-color:transparent !important}
+
+.dt-three label:has(#dtDate){flex:1.7}.dt-three #dtDate{font-size:13.5px;padding:10px 8px !important}
+/* ===== Trophies: the summary box looks good with a cover photo ===== */
+.tr-hero.has-art::before{inset:-30px !important;filter:blur(30px) saturate(2.2) brightness(1.05) !important;opacity:.55 !important}
+.tr-hero.has-art::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(255,255,255,.45));box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+@media (prefers-color-scheme:dark){ .tr-hero.has-art::before{filter:blur(30px) saturate(2) brightness(.9) !important;opacity:.6 !important} .tr-hero.has-art::after{background:linear-gradient(120deg,rgba(10,20,44,.62),rgba(10,20,44,.4));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)} }
+.tr-hero.has-art{padding:10px 12px !important;border-radius:16px !important}
+
+
+
 </style>
 </head>
 <body>
@@ -5177,7 +5212,7 @@ document.addEventListener('change', e => { const s = dsched();
    "Update available" banner. The app knows its own version; every so often
    it peeks at the copy on GitHub, and if that's newer it offers to update.
    =================================================================== */
-const APP_VERSION = 'v31';
+const APP_VERSION = 'v32';
 const upd = { at:0, found:false };
 async function updCheck(){
   if (!/^https?:/.test(location.protocol) || upd.found) return;
@@ -6819,9 +6854,6 @@ function dlcHTML(g){ const L = dlcOf(g), done = L.filter(d => d.st === 'done').l
   if (!L.length) return `<div class="dlc-box empty">${add}</div>`;
   return `<fieldset class="group dlc-box"><legend>DLC <em>${done} of ${L.length} finished</em></legend>${rows}${add}</fieldset>`; }
 function dlcRefresh(id){ const d = $('drawer'), sc = d ? d.scrollTop : 0; if (drawerGame === id) renderDrawer(); if (d) d.scrollTop = sc; if (dlcAdding === id) setTimeout(() => $('dlcNew')?.focus(), 30); }
-appGame = (orig => function(id){ const html = orig(id), g = games.find(x => x.id === id); if (!g || !true) return html;
-  const mark = '<div class="gp2-pane p-overview">', i = html.indexOf(mark); if (i < 0) return html; const end = html.indexOf('<div class="gp2-pane', i + mark.length);
-  const close = end < 0 ? -1 : html.lastIndexOf('</div>', end); const block = dlcHTML(g); return close < i ? html + block : html.slice(0, close) + block + html.slice(close); })(appGame);
 const dlcFind = v => { const [id, did] = v.split('|'), g = games.find(x => x.id === id), d = g && dlcOf(g).find(x => x.id === did); return [g, d]; };
 function dlcAddGo(id){ const g = games.find(x => x.id === id), inp = $('dlcNew'); if (!g || !inp) return; const t = inp.value.trim(); if (!t){ inp.focus(); return; }
   dlcOf(g).push({ id: Date.now().toString(36), name: t, st: 'todo', own: true, hours: 0, doneAt: null }); save(); dlcRefresh(id); }
@@ -6913,6 +6945,59 @@ stopTimer = (orig => function(){ const t = timerNow(), g = t && games.find(x => 
 /* when a DLC is set to Playing, remember when, so Now Playing can order it */
 document.addEventListener('click', e => { const b = e.target.closest('[data-dlcst]'); if (!b) return; const [id, did, st] = b.dataset.dlcst.split('|'); if (st !== 'playing') return;
   const g = games.find(x => x.id === id), d = g && (g.dlc || []).find(x => x.id === did); if (d){ d.startedAt = Date.now(); save(); } }, true);
+
+/* ===================================================================
+   DLC tab: a game's DLC gets its own tab in the game panel (Overview,
+   Trophies, DLC, Info). A tidy list with one row per DLC and a progress
+   bar; tap a row (or Add DLC) to edit it in a small sheet: name, status,
+   finished date, hours, and owned.
+   =================================================================== */
+function dlcPane(g){ const L = g.dlc || [], done = L.filter(d => d.st === 'done').length, hrs = L.reduce((a, d) => a + (d.hours || 0), 0);
+  const sub = d => d.own === false ? 'Not owned' : d.st === 'done' ? `${d.hours ? fmtH(d.hours) + ' · ' : ''}finished ${d.doneAt ? new Date(d.doneAt).toLocaleDateString([], { month:'short', day:'numeric', year: new Date(d.doneAt).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) : ''}` : d.st === 'playing' ? (d.hours ? `${fmtH(d.hours)} so far` : 'In progress') : (d.hours ? fmtH(d.hours) : 'Not started yet');
+  const chip = d => d.st === 'done' ? '<span class="dt-chip done">✓ Finished</span>' : d.st === 'playing' ? '<span class="dt-chip play">Playing</span>' : '<span class="dt-chip todo">Not started</span>';
+  return `<div class="gp2-pane p-dlc">${L.length ? `<div class="dt-prog"><b>${done} of ${L.length} finished</b><span class="dt-bar"><i style="width:${Math.round(done / L.length * 100)}%"></i></span>${hrs ? `<small>${fmtH(hrs)}</small>` : ''}</div>
+      ${L.map(d => `<button class="dt-row ${d.st} ${d.own === false ? 'no' : ''}" data-dlcedit="${g.id}|${d.id}"><span class="dt-ic">🧩</span><span class="dt-t"><b>${esc(d.name)}</b><small>${esc(sub(d))}</small></span>${chip(d)}<span class="dt-chev">›</span></button>`).join('')}`
+    : `<div class="dt-empty"><span>🧩</span><b>No DLC yet</b><small>Add expansions, episodes, or story packs to track what you've finished.</small></div>`}
+    <button class="dt-add" data-dlcedit="${g.id}|new">＋ Add DLC</button></div>`; }
+appGame = (orig => function(id){ const html = orig(id), g = games.find(x => x.id === id); if (!g || !DLC_ON()) return html;
+  const n = (g.dlc || []).length, tab = `<button role="tab" data-gptab="dlc" aria-selected="${gpTab === 'dlc'}">DLC${n ? `<small> ${(g.dlc || []).filter(d => d.st === 'done').length}/${n}</small>` : ''}</button>`;
+  let out = html.replace('<button role="tab" data-gptab="info"', tab + '<button role="tab" data-gptab="info"');
+  out = out.replace('<div class="gp2-pane p-info">', dlcPane(g) + '<div class="gp2-pane p-info">');
+  if (gpTab === 'dlc') out = out.replace(/<div class="gp2" data-tab="[^"]*">/, '<div class="gp2" data-tab="dlc">').replace(/data-gptab="(overview|trophies|info)" aria-selected="true"/g, 'data-gptab="$1" aria-selected="false"');
+  return out; })(appGame);
+/* the edit sheet */
+let dtDraft = null;
+const dtDay = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function dtOpen(gid, did){ const g = games.find(x => x.id === gid); if (!g) return; const d = did === 'new' ? null : (g.dlc || []).find(x => x.id === did);
+  dtDraft = { gid, did, name: d ? d.name : '', st: d ? d.st : 'todo', own: d ? d.own !== false : true, hours: d ? d.hours || 0 : 0, doneAt: d ? d.doneAt : null }; dtDraw(true); }
+function dtDraw(first){ const D = dtDraft, g = games.find(x => x.id === D.gid); let ov = document.querySelector('.dt-ov'); if (!ov){ ov = document.createElement('div'); ov.className = 'tm-ov dt-ov'; (typeof dispOn !== 'undefined' && dispOn ? document.body : $('os')).appendChild(ov); ov.addEventListener('click', dtClick); ov.addEventListener('input', dtInput); }
+  ov.innerHTML = `<div class="dt-sheet" role="dialog" aria-label="${D.did === 'new' ? 'Add DLC' : 'Edit DLC'}"><small class="dt-k">${D.did === 'new' ? 'ADD DLC' : 'EDIT DLC'} · ${esc(g.title)}</small>
+    <input class="search dt-name" id="dtName" maxlength="60" placeholder="DLC name, like \u201cEpisode INTERmission\u201d" value="${esc(D.name)}">
+    <div class="dt-seg">${[['todo','Not started'],['playing','Playing'],['done','✓ Finished']].map(([k, l]) => `<button class="${D.st === k ? 'on ' + k : ''}" data-dtst="${k}">${l}</button>`).join('')}</div>
+    <div class="dt-three">${D.st === 'done' ? `<label><span>Finished on</span><input type="date" id="dtDate" value="${dtDay(D.doneAt || Date.now())}" max="${dtDay(Date.now())}"></label>` : ''}
+      <label><span>Hours</span><input type="number" id="dtHours" min="0" step="0.5" inputmode="decimal" value="${D.hours || ''}" placeholder="0"></label>
+      <label><span>Owned</span><button class="dt-own ${D.own ? 'on' : ''}" data-dtown>${D.own ? 'Yes' : 'No'}</button></label></div>
+    <div class="dt-btns">${D.did === 'new' ? '<button class="btn" data-dtcancel>Cancel</button>' : '<button class="btn dt-rm" data-dtrm>Remove</button>'}<button class="btn primary" data-dtsave>${D.did === 'new' ? 'Add DLC' : 'Done'}</button></div></div>`;
+  if (first && D.did === 'new') setTimeout(() => $('dtName')?.focus(), 60); }
+function dtInput(e){ const D = dtDraft; if (!D) return; if (e.target.id === 'dtName') D.name = e.target.value; if (e.target.id === 'dtHours') D.hours = Math.max(0, parseFloat(e.target.value) || 0);
+  if (e.target.id === 'dtDate' && e.target.value){ const [y, m, d] = e.target.value.split('-').map(Number); D.doneAt = Math.min(new Date(y, m - 1, d, 12).getTime(), Date.now()); } }
+function dtClose(){ document.querySelector('.dt-ov')?.remove(); dtDraft = null; }
+function dtClick(e){ const t = e.target, D = dtDraft; if (!D) return;
+  if (t === e.currentTarget || t.closest('[data-dtcancel]')){ dtClose(); return; }
+  const st = t.closest('[data-dtst]'); if (st){ D.st = st.dataset.dtst; if (D.st === 'done' && !D.doneAt) D.doneAt = Date.now(); dtDraw(); return; }
+  if (t.closest('[data-dtown]')){ D.own = !D.own; dtDraw(); return; }
+  const rm = t.closest('[data-dtrm]'); if (rm){ if (!rm.classList.contains('sure')){ rm.classList.add('sure'); rm.textContent = 'Tap again to remove'; return; }
+    const g = games.find(x => x.id === D.gid); snapshot(); g.dlc = (g.dlc || []).filter(x => x.id !== D.did); save(); const n = D.gid; dtClose(); renderDrawer(); render(); return; }
+  if (t.closest('[data-dtsave]')){ const name = (D.name || '').trim(); if (!name){ $('dtName')?.focus(); $('dtName')?.classList.add('dt-need'); return; }
+    const g = games.find(x => x.id === D.gid); g.dlc ||= []; snapshot();
+    let d = D.did === 'new' ? null : g.dlc.find(x => x.id === D.did); const was = d ? d.st : null;
+    if (!d){ d = { id: Date.now().toString(36) }; g.dlc.push(d); }
+    Object.assign(d, { name, st: D.st, own: D.own, hours: D.hours || 0, doneAt: D.st === 'done' ? (D.doneAt || Date.now()) : null });
+    if (D.st === 'playing' && was !== 'playing') d.startedAt = Date.now();
+    save(); dtClose(); renderDrawer(); render(); if (D.st === 'done' && was !== 'done') toast(`🧩 Finished ${name}!`); return; } }
+document.addEventListener('click', e => { const b = e.target.closest('[data-dlcedit]'); if (!b) return; const [gid, did] = b.dataset.dlcedit.split('|'); dtOpen(gid, did); });
+
+
 
 load().then(() => {
   loadSnaps().then(dailySnap);
