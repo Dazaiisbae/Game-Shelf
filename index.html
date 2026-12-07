@@ -2993,7 +2993,6 @@ html,body,button,a,input,select,textarea,label,[data-game]{touch-action:manipula
 .dn-live:not(.dn-paused) .drt::after{animation:dsmGlow 2.6s ease-in-out infinite !important}
 @keyframes dsmGlow{0%,100%{opacity:.3}50%{opacity:1}}
 .dn-paused .drt::after{opacity:0 !important}
-.dn .cd{transform:translateZ(0)}
 /* on slower devices: no falling effects or drifting backgrounds on the dashboard */
 :root[data-dsmooth] #seasonFx.in-display,:root[data-dsmooth] .display :is(.au-sky,.dl-sky){display:none !important}
 :root[data-dsmooth] .display *{animation-play-state:paused}
@@ -3009,6 +3008,42 @@ html,body,button,a,input,select,textarea,label,[data-game]{touch-action:manipula
   .dn.dn-live .cd{--s:min(300px,34vmin) !important;width:min(300px,34vmin) !important;height:min(300px,34vmin) !important}
   .display #dTimer{gap:6px !important}.display #dTimer :is(button,.btn){padding-left:12px !important;padding-right:12px !important}
 }
+/* ===== DLC tracker ===== */
+.dlc-box legend em{font-style:normal;font-weight:800;color:var(--soft);font-size:12px;margin-left:6px;text-transform:none;letter-spacing:0}
+.dlc-box.empty{margin:4px 0 0;padding:0 4px}
+.dlc-row{padding:10px 0;border-bottom:1px solid var(--line)}.dlc-row:last-of-type{border-bottom:0}
+.dlc-row.done .dlc-name{color:var(--soft)}
+.dlc-top{display:flex;align-items:center;gap:6px}
+.dlc-name{flex:1;min-width:0;border:0 !important;background:none !important;padding:4px 2px !important;margin:0 !important;font:inherit;font-size:15px;font-weight:900;color:var(--ink);border-radius:8px !important}
+.dlc-name:focus{background:var(--field) !important;outline:2px solid var(--aqua)}
+.dlc-own{flex:0 0 auto;padding:4px 10px;border-radius:999px;border:1px solid var(--edge);background:var(--field);color:var(--ink);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.dlc-own.no{color:var(--soft);border-style:dashed}
+.dlc-x{flex:0 0 auto;min-width:30px;height:30px;border-radius:999px;border:1px solid var(--edge);background:var(--field);color:var(--soft);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.dlc-x.sure{color:#fff;background:#E5484D;border-color:transparent;padding:0 10px}
+.dlc-st{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.dlc-st button{padding:7px 11px;border-radius:999px;border:1px solid var(--edge);background:var(--field);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.dlc-st button.on{color:#fff;border-color:transparent;background:var(--pill-accent,linear-gradient(180deg,#6CC6F5,#2E9BE0))}
+.dlc-row.done .dlc-st button.on{background:linear-gradient(180deg,#5FD88A,#2FA05C)}
+.dlc-h{margin-left:auto;display:flex;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--soft)}
+.dlc-h input{width:64px;margin:0 !important;padding:6px 6px !important;border-radius:10px !important;font-size:14px;text-align:center}
+.dlc-date{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;font-weight:800;color:#2FA05C}
+.dlc-date input{margin:0 !important;padding:6px 10px !important;border-radius:10px !important;font-size:13px;font-weight:700;color:var(--ink)}
+.dlc-add{display:flex;gap:8px;margin-top:8px}.dlc-add input{flex:1;min-width:0;margin:0 !important;padding:9px 12px !important;border-radius:12px !important}.dlc-add .btn{padding:9px 14px !important}
+.dlc-addb{display:inline-block;margin-top:6px;font-size:13px;font-weight:800}
+.dlc-tag{position:absolute;top:2px;right:2px;padding:2px 6px;border-radius:999px;font-size:9.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#B49CFF,#7A5AE8);box-shadow:0 2px 6px rgba(90,60,200,.35);pointer-events:none}
+[data-game]:has(> .dlc-tag){position:relative}
+.dlc-stat{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:18px;background:var(--pane);border:1px solid var(--pane-line)}
+.dlc-stat > span:first-child{font-size:24px}.dlc-stat b{display:block;font-size:14.5px;font-weight:900}.dlc-stat small{font-size:12px;color:var(--soft);font-weight:700}
+.tlx-b.dlc{background:linear-gradient(180deg,#B49CFF,#7A5AE8) !important;color:#fff !important}
+/* ===== DLC on Now Playing ===== */
+.np-dlc{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;margin-bottom:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(180deg,#B49CFF,#7A5AE8);box-shadow:0 2px 8px rgba(90,60,200,.35);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.np-dlc b{font-weight:900}
+.np-dlcfin{background:linear-gradient(180deg,#C9B8FF,#8A6AE8) !important;color:#fff !important;border-color:transparent !important}
+.dn-dlc{display:inline-block;margin-bottom:.6vh;padding:.4vh 1.2vh;border-radius:999px;font-size:1.8vh;font-weight:900;letter-spacing:.08em;color:#fff;background:linear-gradient(180deg,#B49CFF,#7A5AE8)}
+.tm-dlc{display:block;font-size:12px;font-weight:800;color:#8A6AE8;margin-bottom:2px}
+.dlcp-d{background:linear-gradient(180deg,#C9B8FF,#8A6AE8) !important;color:#fff !important;border-color:transparent !important}
+
+.np2-t .np-dlc,.np2-t .np-dlc b{font-size:11px !important;line-height:1.25 !important;letter-spacing:0 !important}.np2-t .np-dlc{display:inline-flex !important;width:auto !important}
 </style>
 </head>
 <body>
@@ -5302,8 +5337,8 @@ viewTimeline = function(){
   const zz = (g, html) => { const left = side++ % 2 === 0;
     return `<div class="zz-row ${left ? 'l' : 'r'}"><button class="zz-card" data-game="${g.id}">${html}</button><span class="zz-disc">${discHTML(g, 52)}</span></div>`; };
   const item = e => { const g = e.g, d = new Date(e.t);
-    const badge = e.kind === 'replay' ? '<span class="tlx-b rep">Replay</span>' : g.complete ? '<span class="tlx-b gold">100%</span>' : '<span class="tlx-b">Beaten</span>';
-    return zz(g, `<span class="zz-meta">${badge}${g.rating ? `<span class="tlx-stars">${'★'.repeat(g.rating)}</span>` : ''}</span><b>${esc(g.title)}</b>
+    const badge = e.kind === 'dlc' ? '<span class="tlx-b dlc">DLC</span>' : e.kind === 'replay' ? '<span class="tlx-b rep">Replay</span>' : g.complete ? '<span class="tlx-b gold">100%</span>' : '<span class="tlx-b">Beaten</span>';
+    return zz(g, `<span class="zz-meta">${badge}${g.rating && e.kind !== 'dlc' ? `<span class="tlx-stars">${'★'.repeat(g.rating)}</span>` : ''}</span><b>${esc(e.kind === 'dlc' ? e.dlc.name : g.title)}</b>${e.kind === 'dlc' ? `<small class="tlx-dlcof">${esc(g.title)}</small>` : ''}
       <small>${d.toLocaleDateString([], { weekday:'short', month:'short', day:'numeric' })}${g.platform ? ', ' + esc(g.platform.split(',')[0]) : ''}</small>`); };
   const list = groups.length ? `<div class="zz">${groups.map(gp => `<section class="zz-month" id="tlx-${tlxYear === 'all' ? gp.key.slice(0, 4) + '-' : ''}${gp.key}">
       <h3 class="zz-pill">${gp.label}<span>${gp.items.length}</span></h3>${gp.items.map(item).join('')}</section>`).join('')}
@@ -6759,6 +6794,125 @@ appSettings = (orig => function(){ const html = orig(); if (html.includes('data-
     <p class="set-note" style="margin:6px 0 0">Keeps the spinning disc smooth on slower tablets by pausing falling effects and moving backgrounds on the dashboard. Auto checks your device when the dashboard starts${prefs.dFps ? ` (last check: about ${prefs.dFps} frames a second)` : ''}.</p></div>`;
   return html.slice(0, b) + box + html.slice(b); })(appSettings);
 document.addEventListener('click', e => { const b = e.target.closest('button[data-dsmpick]'); if (!b) return; prefs.dSmooth = b.dataset.dsmpick; savePrefs(); renderStage(false); });
+
+/* ===================================================================
+   DLC tracker: each game can list its DLC and expansions, each with a
+   status (Not started, Playing, Finished), whether you own it, and hours.
+   It lives in the game's panel (Overview), only grows when you add DLC,
+   tags beaten games that still have unfinished DLC in the Library, puts
+   finished DLC on the Timeline, and counts DLC on Stats.
+   It's a built-in part of every game.
+   =================================================================== */
+const DLC_ST = [['todo','Not started'],['playing','Playing'],['done','Finished']];
+const dlcOf = g => (g.dlc ||= []);
+const dlcLeft = g => (g.dlc || []).filter(d => d.st !== 'done' && d.own !== false).length;
+let dlcAdding = null;
+const dlcDay = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function dlcHTML(g){ const L = dlcOf(g), done = L.filter(d => d.st === 'done').length;
+  const rows = L.map(d => `<div class="dlc-row ${d.st}"><div class="dlc-top"><input class="dlc-name" data-dlcname="${g.id}|${d.id}" value="${esc(d.name)}" maxlength="60" aria-label="DLC name">
+      <button class="dlc-own ${d.own === false ? 'no' : ''}" data-dlcown="${g.id}|${d.id}" aria-pressed="${d.own !== false}">${d.own === false ? 'Not owned' : 'Owned'}</button><button class="dlc-x" data-dlcdel="${g.id}|${d.id}" aria-label="Remove ${esc(d.name)}">✕</button></div>
+      <div class="dlc-st">${DLC_ST.map(([k, l]) => `<button class="${d.st === k ? 'on' : ''}" data-dlcst="${g.id}|${d.id}|${k}" aria-pressed="${d.st === k}">${k === 'done' ? '✓ ' : ''}${l}</button>`).join('')}
+      <label class="dlc-h"><input type="number" min="0" step="0.5" inputmode="decimal" data-dlch="${g.id}|${d.id}" value="${d.hours || ''}" placeholder="0" aria-label="Hours">h</label></div>
+      ${d.st === 'done' ? `<label class="dlc-date">Finished on <input type="date" data-dlcdate="${g.id}|${d.id}" value="${dlcDay(d.doneAt || Date.now())}" max="${dlcDay(Date.now())}" aria-label="Date you finished ${esc(d.name)}"></label>` : ''}</div>`).join('');
+  const add = dlcAdding === g.id ? `<div class="dlc-add"><input id="dlcNew" data-dlcnew="${g.id}" placeholder="DLC name, like \u201cEpisode INTERmission\u201d" maxlength="60"><button class="btn primary" data-dlcaddgo="${g.id}">Add</button></div>`
+    : `<button class="linkbtn dlc-addb" data-dlcadd="${g.id}">＋ Add DLC</button>`;
+  if (!L.length) return `<div class="dlc-box empty">${add}</div>`;
+  return `<fieldset class="group dlc-box"><legend>DLC <em>${done} of ${L.length} finished</em></legend>${rows}${add}</fieldset>`; }
+function dlcRefresh(id){ const d = $('drawer'), sc = d ? d.scrollTop : 0; if (drawerGame === id) renderDrawer(); if (d) d.scrollTop = sc; if (dlcAdding === id) setTimeout(() => $('dlcNew')?.focus(), 30); }
+appGame = (orig => function(id){ const html = orig(id), g = games.find(x => x.id === id); if (!g || !true) return html;
+  const mark = '<div class="gp2-pane p-overview">', i = html.indexOf(mark); if (i < 0) return html; const end = html.indexOf('<div class="gp2-pane', i + mark.length);
+  const close = end < 0 ? -1 : html.lastIndexOf('</div>', end); const block = dlcHTML(g); return close < i ? html + block : html.slice(0, close) + block + html.slice(close); })(appGame);
+const dlcFind = v => { const [id, did] = v.split('|'), g = games.find(x => x.id === id), d = g && dlcOf(g).find(x => x.id === did); return [g, d]; };
+function dlcAddGo(id){ const g = games.find(x => x.id === id), inp = $('dlcNew'); if (!g || !inp) return; const t = inp.value.trim(); if (!t){ inp.focus(); return; }
+  dlcOf(g).push({ id: Date.now().toString(36), name: t, st: 'todo', own: true, hours: 0, doneAt: null }); save(); dlcRefresh(id); }
+document.addEventListener('click', e => { const t = e.target, P = k => t.closest(`[data-${k}]`)?.dataset[k.replace(/-([a-z])/g, (m, c) => c.toUpperCase())]; let v;
+  if ((v = P('dlcadd'))){ dlcAdding = v; dlcRefresh(v); return; }
+  if ((v = P('dlcaddgo'))){ dlcAddGo(v); return; }
+  if ((v = P('dlcst'))){ const [id, did, st] = v.split('|'), [g, d] = dlcFind(id + '|' + did); if (!d) return; const was = d.st; d.st = st;
+    d.doneAt = st === 'done' ? (d.doneAt || Date.now()) : null; save(); dlcRefresh(id); if (st === 'done' && was !== 'done') toast(`🧩 Finished ${d.name}!`); return; }
+  if ((v = P('dlcown'))){ const [g, d] = dlcFind(v); if (!d) return; d.own = d.own === false; save(); dlcRefresh(g.id); return; }
+  if ((v = P('dlcdel'))){ const [g, d] = dlcFind(v); if (!d) return; const btn = t.closest('[data-dlcdel]');
+    if (!btn.classList.contains('sure')){ btn.classList.add('sure'); btn.textContent = 'Remove?'; setTimeout(() => btn.isConnected && (btn.classList.remove('sure'), btn.textContent = '✕'), 3000); return; }
+    g.dlc = dlcOf(g).filter(x => x.id !== d.id); save(); dlcRefresh(g.id); return; } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'dlcNew'){ e.preventDefault(); dlcAddGo(e.target.dataset.dlcnew); } });
+document.addEventListener('change', e => { const n = e.target.closest('[data-dlcname]'), h = e.target.closest('[data-dlch]');
+  if (n){ const [g, d] = dlcFind(n.dataset.dlcname); const v = n.value.trim(); if (d && v){ d.name = v; save(); } }
+  if (h){ const [g, d] = dlcFind(h.dataset.dlch); if (d){ d.hours = Math.max(0, parseFloat(h.value) || 0); save(); } }
+  const dt = e.target.closest('[data-dlcdate]');
+  if (dt && dt.value){ const [g, d] = dlcFind(dt.dataset.dlcdate); const [y, m, day] = dt.value.split('-').map(Number); if (d && y){ const t = new Date(y, m - 1, day, 12).getTime(); d.doneAt = Math.min(t, Date.now()); save(); toast(`Finished date set: ${new Date(d.doneAt).toLocaleDateString([], { month:'short', day:'numeric', year:'numeric' })}`); } } });
+/* the Library: a small +DLC tag on beaten games with DLC still to finish */
+renderStage = (orig => function(a){ orig(a); if (!true || currentApp !== 'library') return;
+  document.querySelectorAll('#stageBody [data-game]').forEach(el => { if (el.querySelector('.dlc-tag')) return; const g = games.find(x => x.id === el.dataset.game);
+    if (g && g.status === 'beaten' && dlcLeft(g)) el.insertAdjacentHTML('beforeend', `<span class="dlc-tag" title="${dlcLeft(g)} DLC to finish">+DLC</span>`); }); })(renderStage);
+/* the Timeline: finished DLC is its own moment */
+tlEvents = (orig => function(){ const ev = orig(); if (!true) return ev;
+  games.forEach(g => (g.dlc || []).forEach(d => { if (d.st === 'done' && d.doneAt) ev.push({ g, t: d.doneAt, kind:'dlc', dlc: d }); })); return ev.sort((a, b) => b.t - a.t); })(tlEvents);
+/* Stats: how much DLC you've finished */
+renderStage = (orig => function(a){ orig(a); if (!true || currentApp !== 'stats') return; const b = $('stageBody'); if (!b || b.querySelector('.dlc-stat')) return;
+  const all = games.flatMap(g => (g.dlc || []).filter(d => d.own !== false)); if (!all.length) return; const done = all.filter(d => d.st === 'done').length, hrs = all.reduce((s, d) => s + (d.hours || 0), 0);
+  const host = b.querySelector('.st-tiles, .stat-tiles, .stiles') || b.querySelector('.ex-row') || b.firstElementChild;
+  const html = `<div class="dlc-stat"><span>🧩</span><span><b>DLC finished: ${done} of ${all.length}</b><small>${hrs ? `${fmtH(hrs)} in DLC · ` : ''}${all.length - done} still to play</small></span></div>`;
+  host ? host.insertAdjacentHTML('afterend', html) : b.insertAdjacentHTML('afterbegin', html); })(renderStage);
+
+/* ===================================================================
+   DLC on Now Playing: a DLC set to Playing brings its game to Now Playing
+   (even if the base game is beaten), with a DLC badge and the DLC's name.
+   The timer times the DLC: logged time goes to the DLC's hours and the
+   game's total, and timing DLC never changes the base game's status.
+   If the base game and a DLC are both being played, you pick which one
+   when you start the timer. The card gets a "DLC finished" button, and
+   the Kindle dashboard shows the DLC name.
+   =================================================================== */
+const DLC_ON = () => (typeof FEATURES !== 'undefined' && FEATURES.some(f => f.id === 'dlc')) ? featOn('dlc') : true;
+const dlcPlaying = g => DLC_ON() && g ? (g.dlc || []).find(d => d.st === 'playing') : null;
+const dlcTimed = g => { const t = typeof timerNow === 'function' && timerNow(); return t && g && t.id === g.id && t.dlc ? (g.dlc || []).find(d => d.id === t.dlc) : null; };
+/* the DLC that this game's card should feature right now */
+const dlcFeature = g => dlcTimed(g) || (g && g.status !== 'playing' ? dlcPlaying(g) : null);
+// games that are on Now Playing only because of their DLC count as playing while the screen is drawn
+function dlcAsPlaying(fn){ const tmp = games.filter(g => g.status !== 'playing' && dlcPlaying(g));
+  tmp.forEach(g => { g._dlcSt = g.status; g._dlcSa = g.startedAt; g.status = 'playing'; g.startedAt = Math.max(g.startedAt || 0, dlcPlaying(g).startedAt || 0); });
+  try{ return fn(); } finally { tmp.forEach(g => { g.status = g._dlcSt; g.startedAt = g._dlcSa; delete g._dlcSt; delete g._dlcSa; }); } }
+appPlayer = (orig => function(){ return dlcAsPlaying(() => orig.apply(this, arguments)); })(appPlayer);
+if (typeof dispRender === 'function') dispRender = (orig => function(){ const r = dlcAsPlaying(() => orig.apply(this, arguments));
+  const el0 = $('display'); if (el0){ const real = { beaten: games.filter(g => g.status === 'beaten').length, playing: games.filter(g => g.status === 'playing').length };
+    el0.querySelectorAll('.dc *').forEach(n => { const lab = (n.textContent || '').trim().toLowerCase(); if (n.children.length || !(lab in real)) return; const num = n.previousElementSibling; if (num && /^\d+$/.test(num.textContent.trim())) num.textContent = real[lab]; }); }
+  const el = $('display'); if (el){ el.querySelectorAll('.dn').forEach(dn => { const id = dn.querySelector('[data-game]')?.dataset.game || (typeof timerNow === 'function' && timerNow()?.id); const g = games.find(x => x.id === id), d = dlcFeature(g);
+    const h = dn.querySelector('.dn-t h1, .dn-t h2, h1'); if (d && h && !dn.querySelector('.dn-dlc')){ h.insertAdjacentHTML('beforebegin', `<span class="dn-dlc">🧩 DLC</span>`); h.textContent = d.name; } }); }
+  return r; })(dispRender);
+/* the Now Playing card: a DLC badge, the DLC's name, and a "DLC finished" button */
+renderStage = (orig => function(a){ orig(a); if (currentApp !== 'player' || !DLC_ON()) return;
+  document.querySelectorAll('#stageBody .np2-card').forEach(card => { const id = card.querySelector('[data-hour]')?.dataset.hour, g = games.find(x => x.id === id), d = dlcFeature(g); if (!d || card.querySelector('.np-dlc')) return;
+    const h = card.querySelector('.np2-t > b, h2'); if (h) h.insertAdjacentHTML('beforebegin', `<span class="np-dlc">🧩 DLC · <b>${esc(d.name)}</b></span>`);
+    // on a DLC-only card, the hold button pauses the DLC instead of changing the base game
+    const hold = card.querySelector(`[data-quick="${g.id}"][data-to="hold"]`); if (hold && g.status !== 'playing'){ hold.removeAttribute('data-quick'); hold.removeAttribute('data-to'); hold.dataset.dlchold = `${g.id}|${d.id}`; hold.setAttribute('aria-label', 'Put the DLC on hold'); hold.title = 'Put the DLC on hold'; }
+    const beat = card.querySelector(`[data-quick="${g.id}"][data-to="beaten"]`);
+    const fin = `<button class="btn np-dlcfin" data-dlcfin="${g.id}|${d.id}">✓ DLC finished</button>`;
+    if (beat && g.status !== 'playing') beat.outerHTML = fin; else card.querySelector('.np2-actions')?.insertAdjacentHTML('beforeend', fin); }); })(renderStage);
+document.addEventListener('click', e => { const b = e.target.closest('[data-dlchold]'); if (!b) return; const [id, did] = b.dataset.dlchold.split('|'), g = games.find(x => x.id === id), d = g && (g.dlc || []).find(x => x.id === did); if (!d) return;
+  const go = () => { d.st = 'todo'; save(); render(); toast(`${d.name} set back to Not started`); }; const t = timerNow(); if (t && t.id === id && t.dlc === did) stopTimer(go); else go(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-dlcfin]'); if (!b) return; const [id, did] = b.dataset.dlcfin.split('|'), g = games.find(x => x.id === id), d = g && (g.dlc || []).find(x => x.id === did); if (!d) return;
+  const t = timerNow(); const go = () => { snapshot(); d.st = 'done'; d.doneAt = Date.now(); save(); render(); toast(`🧩 Finished ${d.name}!`, true); };
+  if (t && t.id === id && t.dlc === did) stopTimer(go); else go(); });
+/* the timer: time the DLC without touching the base game's status */
+function dlcPickSheet(g, d, then){ document.querySelector('.dlcp-ov')?.remove(); const ov = document.createElement('div'); ov.className = 'tm-ov dlcp-ov';
+  ov.innerHTML = `<div class="tm-card dlcp"><p class="tm-e">Start the timer for</p><h2>${esc(g.title)}</h2>
+    <button class="btn primary" data-dlcpick="base" style="width:100%;padding:13px">🎮 The base game</button><button class="btn dlcp-d" data-dlcpick="dlc" style="width:100%;padding:13px;margin-top:8px">🧩 ${esc(d.name)}</button>
+    <button class="btn" data-dlcpick="x" style="margin-top:10px">Cancel</button></div>`;
+  $('os').appendChild(ov); ov.addEventListener('click', e => { const p = e.target.closest('[data-dlcpick]'); if (e.target !== ov && !p) return; ov.remove(); if (p && p.dataset.dlcpick !== 'x') then(p.dataset.dlcpick === 'dlc'); }); }
+startTimer = (orig => function(id){ const g = games.find(x => x.id === id), d = dlcPlaying(g); if (!g || !d) return orig.apply(this, arguments);
+  const cur = timerNow(); if (cur && cur.id === id) return; if (cur) return stopTimer(() => startTimer(id));
+  const startDlc = () => { prefs.timer = { id, start: Date.now(), dlc: d.id }; savePrefs(); render(); toast(`Timer started for ${d.name}`); };
+  if (g.status !== 'playing') return startDlc();
+  dlcPickSheet(g, d, isDlc => isDlc ? startDlc() : orig(id)); })(startTimer);
+addHours = (orig => function(g, h){ const r = orig.apply(this, arguments); const t = prefs.timer; if (t && g && t.id === g.id && t.dlc){ const d = (g.dlc || []).find(x => x.id === t.dlc); if (d) d.hours = Math.round(((d.hours || 0) + h) * 1000) / 1000; } return r; })(addHours);
+// the Session done card says it was the DLC
+stopTimer = (orig => function(){ const t = timerNow(), g = t && games.find(x => x.id === t.id), d = dlcTimed(g); const r = orig.apply(this, arguments);
+  if (d){ const ov = [...document.querySelectorAll('.tm-ov')].pop(); const fix = () => { const h = ov?.querySelector('.tm-card h2'); if (h && !h.dataset.dlc){ h.dataset.dlc = 1; h.innerHTML = `<small class="tm-dlc">🧩 DLC · ${esc(g.title)}</small>${esc(d.name)}`; } };
+    fix(); if (ov) new MutationObserver(fix).observe(ov, { childList:true, subtree:true }); }
+  return r; })(stopTimer);
+/* when a DLC is set to Playing, remember when, so Now Playing can order it */
+document.addEventListener('click', e => { const b = e.target.closest('[data-dlcst]'); if (!b) return; const [id, did, st] = b.dataset.dlcst.split('|'); if (st !== 'playing') return;
+  const g = games.find(x => x.id === id), d = g && (g.dlc || []).find(x => x.id === did); if (d){ d.startedAt = Date.now(); save(); } }, true);
 
 load().then(() => {
   loadSnaps().then(dailySnap);
