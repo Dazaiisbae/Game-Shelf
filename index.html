@@ -6999,6 +6999,23 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-dlce
 
 
 
+/* ===================================================================
+   Removing hours takes them back out of your play history. Lowering a
+   game's hours (or undoing a mistake like an extra +1h) now trims your
+   most recent sessions instead of leaving a separate "minus" entry, so
+   "this week", the week squares, the Kindle, and Wrapped all go back
+   down too. A one-time cleanup fixes the corrections already saved.
+   =================================================================== */
+function settleLog(g){ const L = g && g.log; if (!L || !L.some(e => e.h < 0)) return false; L.sort((a, b) => a.t - b.t);
+  for (let i = 0; i < L.length; i++){ const n = L[i]; if (!(n.h < 0)) continue; let need = -n.h;
+    for (let j = i - 1; j >= 0 && need > 1e-6; j--){ const e = L[j]; if (!(e.h > 0)) continue; const take = Math.min(e.h, need); e.h = Math.round((e.h - take) * 3600) / 3600; need -= take; }
+    n.h = need > 1 / 3600 ? -Math.round(need * 3600) / 3600 : 0; }
+  g.log = L.filter(e => e.h !== 0 && !(Math.abs(e.h) < 1 / 3600)); return true; }
+addHours = (orig => function(g, h){ const r = orig.apply(this, arguments); if (h < 0) settleLog(g); return r; })(addHours);
+load = (orig => async function(){ const r = await orig.apply(this, arguments);
+  if (!prefs.logSettled1){ let n = 0; games.forEach(g => { if (settleLog(g)) n++; }); prefs.logSettled1 = Date.now(); savePrefs(); if (n) save(); }
+  return r; })(load);
+
 load().then(() => {
   loadSnaps().then(dailySnap);
   wallPhotoLoad();
